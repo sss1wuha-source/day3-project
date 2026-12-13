@@ -1,4 +1,4 @@
-﻿import logging
+import logging
 
 from day3_pipeline.config import load_settings
 from day3_pipeline.errors import AppError
