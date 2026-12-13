@@ -13,3 +13,11 @@
 ## График
 
 ![Медиана ВВП на душу населения](screenshots/gdp_per_capita.png)
+
+## Подготовка данных
+
+```powershell
+New-Item -ItemType Directory -Force data, output
+Invoke-WebRequest -Uri "https://ourworldindata.org/grapher/population.csv" -OutFile "data\population.csv"
+Invoke-WebRequest -Uri "https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv" -OutFile "data\gdp_per_capita.csv"
+```
