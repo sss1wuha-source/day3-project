@@ -5,6 +5,8 @@ src/day3_pipeline/cleaner.py
 src/day3_pipeline/cli.py
 src/day3_pipeline/config.py
 src/day3_pipeline/errors.py
+src/day3_pipeline/loader.py
+src/day3_pipeline/merger.py
 src/day3_pipeline/parser.py
 src/day3_pipeline/pipeline.py
 src/day3_pipeline/report.py
@@ -16,5 +18,6 @@ src/day3_pipeline.egg-info/entry_points.txt
 src/day3_pipeline.egg-info/requires.txt
 src/day3_pipeline.egg-info/top_level.txt
 tests/test_cleaner.py
+tests/test_merger.py
 tests/test_parser.py
 tests/test_pipeline.py
