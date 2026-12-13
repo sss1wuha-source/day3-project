@@ -29,3 +29,17 @@ def test_clean_rejects_conflicting_duplicate_keys():
 
     with pytest.raises(ValueError, match="не уникален"):
         clean_indicator(source, "population")
+
+
+def test_clean_excludes_owid_aggregates():
+    source = pd.DataFrame(
+        {
+            "Code": ["AAA", "OWID_WRL", "OWID_USS"],
+            "Year": [2020, 2020, 2020],
+            "population": [10, 1000, 50],
+        }
+    )
+
+    result = clean_indicator(source, "population")
+
+    assert result["Code"].tolist() == ["AAA"]
