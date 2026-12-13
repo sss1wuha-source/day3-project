@@ -1,2 +1,0 @@
-[console_scripts]
-day3-pipeline = day3_pipeline.cli:main
