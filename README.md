@@ -14,6 +14,7 @@
 
 ![Медиана ВВП на душу населения](screenshots/gdp_per_capita.png)
 
+<<<<<<< HEAD
 ## Подготовка данных
 
 ```powershell
@@ -21,3 +22,24 @@ New-Item -ItemType Directory -Force data, output
 Invoke-WebRequest -Uri "https://ourworldindata.org/grapher/population.csv" -OutFile "data\population.csv"
 Invoke-WebRequest -Uri "https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv" -OutFile "data\gdp_per_capita.csv"
 ```
+=======
+## Создание окружения и установка
+
+- `py -m venv .venv`
+- `.\.venv\Scripts\Activate.ps1`
+- `python -m pip install -e ".[dev]"`
+
+## Подготовка данных
+
+- `New-Item -ItemType Directory -Force data, output`
+- `Invoke-WebRequest -Uri "https://ourworldindata.org/grapher/population.csv" -OutFile "data\population.csv"`
+- `Invoke-WebRequest -Uri "https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv" -OutFile "data\gdp_per_capita.csv"`
+
+## Запуск
+
+- `day3-pipeline` (из корня проекта; результаты появятся в `output/`)
+
+## Правила обработки пропусков
+
+Строки с пропуском в `Code`, `Year` или показателе исключаются; пропуски не заполняются нулём. Нулевые и отрицательные значения населения и ВВП исключаются как недопустимые.
+>>>>>>> 85fda840b5530dac9d6876d28de4b7df360eaee3
