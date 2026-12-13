@@ -43,3 +43,17 @@ def test_clean_excludes_owid_aggregates():
     result = clean_indicator(source, "population")
 
     assert result["Code"].tolist() == ["AAA"]
+
+
+def test_clean_excludes_zero_values():
+    source = pd.DataFrame(
+        {
+            "Code": ["AAA", "BBB"],
+            "Year": [2020, 2020],
+            "population": [0, 5],
+        }
+    )
+
+    result = clean_indicator(source, "population")
+
+    assert result["Code"].tolist() == ["BBB"]

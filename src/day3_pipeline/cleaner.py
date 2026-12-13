@@ -1,17 +1,32 @@
+import logging
+
 import pandas as pd
+
+logger = logging.getLogger(__name__)
 
 
 def clean_indicator(df: pd.DataFrame, value_column: str) -> pd.DataFrame:
-    """Очищает показатель: убирает пропуски, агрегаты, отрицательные значения и дубли.
+    """Очищает показатель по явным правилам.
 
-    Строки без Code и с кодами OWID_* (регионы, мир, исторические государства)
-    исключаются. Точные повторы строк удаляются. Если для одного ключа
-    Code + Year остаются разные значения, выбрасывается ValueError до объединения.
+    Исключаются: пропуски в Code, Year или показателе, агрегаты OWID_*,
+    нулевые и отрицательные значения, точные дубли. Конфликтующий ключ
+    Code + Year останавливает обработку.
     """
-    result = df.dropna(subset=["Code", "Year", value_column])
-    result = result[~result["Code"].astype("string").str.startswith("OWID_")]
-    result = result[result[value_column] >= 0]
+    keys = ["Code", "Year"]
+    before = len(df)
+    result = df.dropna(subset=keys + [value_column]).copy()
+    result = result.loc[~result["Code"].astype("string").str.startswith("OWID_")]
+    result = result.loc[result[value_column] > 0]
     result = result.drop_duplicates()
-    if result.duplicated(subset=["Code", "Year"]).any():
-        raise ValueError("Ключ Code + Year не уникален")
-    return result.reset_index(drop=True)
+    conflicts = result.duplicated(keys, keep=False)
+    if conflicts.any():
+        examples = result.loc[conflicts, keys].head(5).to_dict("records")
+        raise ValueError(f"Ключ Code + Year не уникален: {examples}")
+    logger.info(
+        "Очистка %s: %d -> %d строк; исключено %d",
+        value_column,
+        before,
+        len(result),
+        before - len(result),
+    )
+    return result
